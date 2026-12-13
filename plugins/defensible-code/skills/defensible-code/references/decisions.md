@@ -22,6 +22,20 @@ Every choice a reviewer could question with "why this?": constants, algorithms, 
 
 The blind list from step 1 sits at the top of the file, verbatim.
 
+## Findings in existing code
+
+When the work exposes an inconsistency in a contract it does not own (two definitions of one
+interface, a gap in shared tooling), or relies on a choice reviewers may question (a new
+dependency, an engine, a protocol):
+
+1. Explain it from the sources, with `file:line` for each conflicting definition.
+2. Open a register entry with the options. Do not patch around it in code (failure pattern 6 in [failure-patterns.md](failure-patterns.md)).
+3. Offer to record it in the review document of the work (for example a merge request
+   description) as a discussion section. The section compares the alternatives fairly, names the
+   weak points (unmeasured assumptions, features not used yet), and ends with the question the
+   reviewers must answer.
+4. Change code only after the user picks an option.
+
 ## Defense rehearsal (step 9)
 
 Questions follow the pattern of a hostile reviewer:

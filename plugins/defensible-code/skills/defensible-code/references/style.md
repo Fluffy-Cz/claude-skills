@@ -3,6 +3,8 @@
 ## Code
 
 - **Minimal size.** Write the smallest code that meets the invariants. Report the line count with every unit. Prefer deleting to adding.
+- **Reuse first.** Before adding a function, parameter or class, find the mechanism the codebase
+  already has for the same job and extend it. Similar components go through the same rules.
 - **Object-oriented.** A class holds state and the behaviour that belongs to it, with one responsibility. Compose classes; keep stateless helpers as module functions. Introduce a class hierarchy once two implementations exist.
 - **Names** come from the user's domain vocabulary and the README glossary. One word has one meaning across code and docs.
 - **Technical commentary** sits directly above the critical lines it explains, one to three lines long.
@@ -50,6 +52,19 @@ Cut the series so that each commit can be read and tested alone:
 - A module arrives in the same commit as its test. When the test needs something from a later commit, the module belongs there too.
 - Changes to existing shared files come before the new files that rely on them.
 - Run the checks on every commit in a clean clone, on top of the previous one.
+
+### Rewriting history
+
+- Build a rebase, squash or reorder in a separate clone, never in the user's working
+  repository. Keep a backup branch before each rework.
+- Show each rewritten commit for review before going on. Fold a fix into its commit:
+  `git commit --fixup=<sha>`, then `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>`.
+- Before handing over, check the working repository read-only: tracked files are clean, no
+  untracked path would be overwritten by the new series, and the remote's current sha is known.
+- The user publishes: back up the old branch, fetch the result into `FETCH_HEAD`, check the log,
+  `git reset --hard FETCH_HEAD`, then push with `--force-with-lease=<branch>:<full sha>`. The
+  explicit sha keeps the lease meaningful when a background fetch has moved the remote-tracking
+  branch.
 
 ## README
 
