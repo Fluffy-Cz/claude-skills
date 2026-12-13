@@ -1,0 +1,12 @@
+{
+  "name": "claude-skills",
+  "description": "Skills for Claude Code.",
+  "owner": { "name": "Michal Kravčenko" },
+  "plugins": [
+    {
+      "name": "defensible-code",
+      "source": "./plugins/defensible-code",
+      "description": "Slow, collaborative build of minimal object-oriented code the user can understand, present and defend."
+    }
+  ]
+}
